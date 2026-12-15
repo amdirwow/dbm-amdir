@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Deathbringer", "DBM-Icecrown", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261021120000")
+mod:SetRevision("20261215120000")
 mod:SetCreatureID(37813)
 mod:SetEncounterID(848)
 mod:SetUsedIcons(1, 2, 3, 4, 5, 6, 7, 8)
@@ -27,7 +27,7 @@ mod:RegisterEventsInCombat(
 --local canVanish = select(2, UnitClass("player")) == "ROGUE"
 
 -- General
-local timerCombatStart		= mod:NewCombatTimer(47.10)
+local timerCombatStart		= mod:NewCombatTimer(43.7) -- Alliance RP: 24.5s + walk ~3.6s + 15.6s (server 7c9360d7b)
 local enrageTimer			= mod:NewBerserkTimer(mod:IsHeroic() and 360 or 480)
 
 mod:RemoveOption("HealthFrame")
@@ -335,7 +335,7 @@ local function startIntro(self, horde)
 		return
 	end
 	if horde then
-		timerCombatStart:Start(81.75) -- Horde RP on this core reaches ACTION_INTRO_DONE roughly 81-82s after the opening yell.
+		timerCombatStart:Start(92.15) -- Horde RP: 21.4s + walk ~4.55s + 66.2s to EVENT_INTRO_FINISH (server 7c9360d7b).
 	else
 		timerCombatStart:Start()
 	end
